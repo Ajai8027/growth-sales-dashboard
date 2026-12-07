@@ -2,6 +2,8 @@
 
 Responsive single-page sales dashboard built with React 18 and Vite 5 for internal ecommerce administrators. It shows four supplied summary metrics and all 48 November 2026 transactions in INR.
 
+**Live site:** https://growth-sales-dashboard-one.vercel.app
+
 ## Run locally
 
 Requirements: Node.js 22 or newer and npm.
@@ -23,6 +25,14 @@ Other scripts:
 ```bash
 npm run verify:data   # checks record count, IDs, status totals, paid sum, and metrics.json
 ```
+
+## Deployment
+
+The production build is hosted on Vercel:
+
+https://growth-sales-dashboard-one.vercel.app
+
+Vercel detects the Vite preset, runs `npm run build`, and serves `dist`. The project is connected to the `main` branch of the GitHub repository, so pushes to `main` trigger a new production deployment.
 
 ## Dependencies
 
@@ -112,6 +122,15 @@ Other checks:
 - Keyboard test: Tab reaches the skip link, Overview link, and table region with a visible outline. Enter on the skip link moves focus to `main`. ArrowRight scrolls the focused table region (390px viewport: `scrollLeft` 64 of a 356px maximum).
 - axe-core 4.12.1 (WCAG 2.0/2.1 A and AA tags): 0 violations at 1440px (42 passes). At 390px: 0 violations, 43 passes, 1 incomplete color-contrast check caused by the scroll container partially obscuring table cells, which axe cannot evaluate. No user-facing issue was reported.
 - Browser console and page error logs were empty after reloading the production build.
+
+Deployed build checks on Vercel:
+
+- Production URL returned HTTP 200 without authentication.
+- At 1440×920: 220px sidebar, 32px content padding, four cards in one row, 48 unique transaction rows, page width 1440/1440.
+- At 390×1180: 64px top bar, 2 × 2 cards, page width 390/390, table scrolls inside its region (324px view / 680px table).
+- Logo loaded from `/growth-mark.svg` at 150×150 and rendered at 40×40 on desktop.
+- axe-core on the deployed mobile view: 0 violations; the same single incomplete color-contrast check described above.
+- Browser console and page error logs: empty.
 
 ## Screenshots
 

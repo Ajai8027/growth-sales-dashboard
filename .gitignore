@@ -2,6 +2,10 @@ node_modules/
 dist/
 .env*
 .vite/
+.vercel/
 *.local
 .DS_Store
 Thumbs.db
+
+.vercel
+.env*

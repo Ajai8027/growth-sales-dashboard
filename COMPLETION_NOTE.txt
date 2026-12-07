@@ -6,6 +6,11 @@ GITHUB REPOSITORY
 https://github.com/Ajai8027/growth-sales-dashboard
 Repository visibility: Public. The reviewer can open the URL without an invitation.
 
+LIVE DEPLOYMENT
+https://growth-sales-dashboard-one.vercel.app
+Host: Vercel, production target. The production URL is public and returned HTTP 200.
+The Vercel project is connected to the main branch of the GitHub repository, so future pushes deploy automatically.
+
 DELIVERABLES
 - Complete React/Vite source in src/, public/growth-mark.svg, package.json, package-lock.json
 - README.md with install, run, component, responsive, and test details
@@ -43,6 +48,14 @@ DATA AND ACCESSIBILITY CHECKS
   - 390px: 0 violations, 43 passes, 1 incomplete color-contrast check because the scroll container obscures part of the table from axe's analysis. No user-facing issue was reported.
 - Browser console and page error logs: empty after reloading the production build.
 - Components: DashboardLayout, MetricCard, and TransactionTable are PascalCase functional components. TransactionTable uses useId. No UI library. No unnecessary inline styles.
+
+DEPLOYED BUILD CHECKS (VERCEL)
+- Production URL returned HTTP 200 without authentication.
+- 1440x920: 220px sidebar, 32px content padding, four cards in one row, 48 unique rows, page width 1440/1440.
+- 390x1180: 64px top bar, 2x2 cards, page width 390/390, table scroll width 680px inside a 324px region.
+- growth-mark.svg returned 200 as image/svg+xml and rendered at 40x40 on desktop.
+- axe-core on the deployed mobile view: 0 violations; one incomplete color-contrast check from the scroll container obscuring cells.
+- Browser console and page error logs: empty.
 
 LIMITATIONS
 - Static mock data; no sorting, filtering, pagination, other pages, or backend.
