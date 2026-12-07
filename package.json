@@ -1,0 +1,20 @@
+{
+  "name": "growth-sales-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Responsive React sales dashboard for Growth Commerce.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "verify:data": "node scripts/verify-data.mjs"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "vite": "5.4.21"
+  }
+}
