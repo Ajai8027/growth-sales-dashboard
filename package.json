@@ -6,7 +6,7 @@
   "description": "Responsive React sales dashboard for Growth Commerce.",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/finalize-build.mjs",
     "build:offline": "vite build --mode offline && node scripts/build-offline.mjs",
     "preview": "vite preview",
     "verify:data": "node scripts/verify-data.mjs"

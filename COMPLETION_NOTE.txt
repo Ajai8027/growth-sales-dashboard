@@ -16,7 +16,9 @@ DELIVERABLES
 - README.md with install, run, component, responsive, and test details
 - Screenshots: desktop_1440.png (1440x920), tablet_768.png (768x1024), mobile_390.png (390x1180)
 - Extra evidence: mobile_320.png (320x800)
-- Offline version: offline/index.html, a single self-contained file that opens directly from disk
+- Offline version: root index.html, a single self-contained file that opens directly from disk
+- Vite development/production entry: app.html
+- The deliverable folder contains exactly one file named index.html (the root standalone app)
 - Data check: scripts/verify-data.mjs
 - node_modules and dist are excluded from the repository
 
@@ -27,7 +29,7 @@ TEST RESULTS (ACTUAL)
 - Status totals: 29 Paid, 10 Pending, 9 Refunded.
 - Paid-only net sales: Rs 55,073 (INR 55,073), matching metrics.json.
 - Date range: 2026-11-07 to 2026-11-30.
-- npm run build: succeeded with Vite 5.4.21 (35 modules, built in about 1.3 s).
+- npm run build: succeeded with Vite 5.4.21, producing dist/index.html from the app.html entry.
 - Production preview tested in Microsoft Edge via agent-browser.
 
 RESPONSIVE CHECKS
@@ -59,7 +61,7 @@ DEPLOYED BUILD CHECKS (VERCEL)
 - Browser console and page error logs: empty.
 
 OFFLINE BUILD CHECKS
-- Built with npm run build:offline. Output: offline/index.html, about 155 kB.
+- Built with npm run build:offline. Output: root index.html, about 155 kB.
 - Copied the file alone into an empty temporary folder and opened it with file:// in Edge with networking disabled.
 - navigator.onLine was false; performance resource entries were empty (zero network requests).
 - Four metrics, all 48 rows, and the logo rendered; the logo naturalWidth was 150.
@@ -71,7 +73,7 @@ OFFLINE BUILD CHECKS
 - Browser console and page error logs: empty.
 
 LIMITATIONS
-- The project-root index.html is the Vite development entry and does not work as a standalone file. Open offline/index.html instead.
+- The project-root index.html is the generated offline app. app.html is the Vite source entry used by npm run dev and npm run build.
 - The offline file is generated; rerun npm run build:offline after source or data changes.
 - Static mock data; no sorting, filtering, pagination, other pages, or backend.
 - npm audit reports a moderate esbuild advisory and its Vite 5 parent advisory. Both concern the local development server, not the built static dashboard. The automated fix is a breaking upgrade to Vite 8, so the supplied Vite 5.4.21 setup was retained.

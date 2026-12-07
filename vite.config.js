@@ -5,23 +5,33 @@ export default defineConfig(({ mode }) => {
 
   return {
     base: offline ? './' : '/',
-    build: offline
-      ? {
-          outDir: 'dist-offline',
-          emptyOutDir: true,
-          assetsInlineLimit: 100_000_000,
-          cssCodeSplit: false,
-          modulePreload: false,
-          rollupOptions: {
-            output: {
-              format: 'iife',
-              inlineDynamicImports: true,
-              entryFileNames: 'assets/[name]-[hash].js',
-              chunkFileNames: 'assets/[name]-[hash].js',
-              assetFileNames: 'assets/[name]-[hash][extname]',
-            },
-          },
-        }
-      : {},
+    server: {
+      open: '/app.html',
+    },
+    build: {
+      outDir: offline ? 'dist-offline' : 'dist',
+      emptyOutDir: true,
+      ...(offline
+        ? {
+            assetsInlineLimit: 100_000_000,
+            cssCodeSplit: false,
+            modulePreload: false,
+          }
+        : {}),
+      rollupOptions: {
+        input: 'app.html',
+        ...(offline
+          ? {
+              output: {
+                format: 'iife',
+                inlineDynamicImports: true,
+                entryFileNames: 'assets/[name]-[hash].js',
+                chunkFileNames: 'assets/[name]-[hash].js',
+                assetFileNames: 'assets/[name]-[hash][extname]',
+              },
+            }
+          : {}),
+      },
+    },
   };
 });

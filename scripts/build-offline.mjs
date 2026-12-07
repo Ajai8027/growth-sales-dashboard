@@ -1,6 +1,5 @@
 import {
   existsSync,
-  mkdirSync,
   readFileSync,
   rmSync,
   writeFileSync,
@@ -10,12 +9,11 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const distDir = join(root, 'dist-offline');
-const outputDir = join(root, 'offline');
-const outputFile = join(outputDir, 'index.html');
-const htmlFile = join(distDir, 'index.html');
+const outputFile = join(root, 'index.html');
+const htmlFile = join(distDir, 'app.html');
 
 if (!existsSync(htmlFile)) {
-  throw new Error('Missing dist-offline/index.html. Run the offline Vite build first.');
+  throw new Error('Missing dist-offline/app.html. Run the offline Vite build first.');
 }
 
 const readAsset = (reference) =>
@@ -57,7 +55,6 @@ html = html
   .replaceAll('/growth-mark.svg', logoDataUri)
   .replaceAll('growth-mark.svg', logoDataUri);
 
-mkdirSync(outputDir, { recursive: true });
 writeFileSync(outputFile, html, 'utf8');
 rmSync(distDir, { recursive: true, force: true });
 
