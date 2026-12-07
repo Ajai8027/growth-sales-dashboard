@@ -16,6 +16,7 @@ DELIVERABLES
 - README.md with install, run, component, responsive, and test details
 - Screenshots: desktop_1440.png (1440x920), tablet_768.png (768x1024), mobile_390.png (390x1180)
 - Extra evidence: mobile_320.png (320x800)
+- Offline version: offline/index.html, a single self-contained file that opens directly from disk
 - Data check: scripts/verify-data.mjs
 - node_modules and dist are excluded from the repository
 
@@ -57,7 +58,21 @@ DEPLOYED BUILD CHECKS (VERCEL)
 - axe-core on the deployed mobile view: 0 violations; one incomplete color-contrast check from the scroll container obscuring cells.
 - Browser console and page error logs: empty.
 
+OFFLINE BUILD CHECKS
+- Built with npm run build:offline. Output: offline/index.html, about 155 kB.
+- Copied the file alone into an empty temporary folder and opened it with file:// in Edge with networking disabled.
+- navigator.onLine was false; performance resource entries were empty (zero network requests).
+- Four metrics, all 48 rows, and the logo rendered; the logo naturalWidth was 150.
+- 1440x920: 220px sidebar, 32px padding, four cards in one row, page width 1440/1440.
+- 390x1180: 64px top bar, 2x2 cards, page width 390/390, table 680px inside a 324px scroll region.
+- 320x800: 2x2 cards, page width 320/320, table 680px inside a 258px scroll region.
+- The HTML has no external script, link, image, font, or CDN references.
+- axe-core: 0 violations, 43 passes, one incomplete color-contrast check from the scroll container.
+- Browser console and page error logs: empty.
+
 LIMITATIONS
+- The project-root index.html is the Vite development entry and does not work as a standalone file. Open offline/index.html instead.
+- The offline file is generated; rerun npm run build:offline after source or data changes.
 - Static mock data; no sorting, filtering, pagination, other pages, or backend.
 - npm audit reports a moderate esbuild advisory and its Vite 5 parent advisory. Both concern the local development server, not the built static dashboard. The automated fix is a breaking upgrade to Vite 8, so the supplied Vite 5.4.21 setup was retained.
 - Screenshots were validated by browser layout measurements; no separate human visual review was performed.

@@ -23,8 +23,21 @@ npm run preview
 Other scripts:
 
 ```bash
-npm run verify:data   # checks record count, IDs, status totals, paid sum, and metrics.json
+npm run verify:data    # checks record count, IDs, status totals, paid sum, and metrics.json
+npm run build:offline  # regenerates the self-contained offline/index.html
 ```
+
+## Offline version
+
+A self-contained copy is included at `offline/index.html`. Double-click it or open it directly from the file system. It needs no server, internet connection, fonts, CDN, or adjacent files. The HTML contains the bundled React app, CSS, data, and a data-URI copy of the Growth mark.
+
+To rebuild it after source changes:
+
+```bash
+npm run build:offline
+```
+
+This runs a separate IIFE Vite build and inlines the generated CSS, JavaScript, and logo into one file. The normal `npm run build` and the Vercel deployment are unchanged.
 
 ## Deployment
 
@@ -59,7 +72,11 @@ src/
   utils/
     formatCurrency.js           shared Intl.NumberFormat("en-IN", INR) formatter
 scripts/
+  build-offline.mjs             inlines the offline build into offline/index.html
   verify-data.mjs               data-integrity checks used by npm run verify:data
+vite.config.js                  Vite config; offline mode produces the single-file build
+offline/
+  index.html                    self-contained offline app (generated)
 ```
 
 `DashboardLayout` receives `metrics` and `transactions` from `App`. It renders `MetricCard` once per supplied metric and passes the transaction array to `TransactionTable`. Each table row uses `transaction.id` as its React key. Amounts are formatted with one shared `Intl.NumberFormat` instance using `en-IN` and `INR`, so cards and table use the same currency style. The summary values come from `metrics.json` and are not recalculated in the browser.
@@ -132,6 +149,18 @@ Deployed build checks on Vercel:
 - axe-core on the deployed mobile view: 0 violations; the same single incomplete color-contrast check described above.
 - Browser console and page error logs: empty.
 
+Offline build checks:
+
+- Copied `offline/index.html` alone into an empty temporary folder and opened it with `file://` in Edge with networking disabled.
+- `navigator.onLine` was `false`; `performance.getEntriesByType("resource")` returned zero requests.
+- Four metrics, all 48 rows, and the logo rendered; `naturalWidth` for the mark was 150.
+- At 1440×920: 220px sidebar, 32px padding, four cards in one row, page width 1440/1440.
+- At 390×1180: 64px top bar, 2 × 2 cards, page width 390/390, table scroll region 324px over a 680px table.
+- At 320×800: 2 × 2 cards, page width 320/320, table scroll region 258px over a 680px table.
+- The single file is about 155 kB and contains no external `src` or `href` references.
+- axe-core: 0 violations, 43 passes, the same single incomplete color-contrast check.
+- Browser console and page error logs: empty.
+
 ## Screenshots
 
 Captured from the running production build at the required widths:
@@ -143,6 +172,8 @@ Captured from the running production build at the required widths:
 
 ## Limitations
 
+- The project-root `index.html` is the Vite development entry and is not standalone. Use `offline/index.html` for direct file opening.
+- The offline file is generated from source; rerun `npm run build:offline` after changing components, styles, or data.
 - The data is static mock data. There is no sorting, filtering, pagination, navigation beyond Overview, or backend.
 - `npm audit` reports a moderate advisory for `esbuild` used by the Vite 5 development server, plus the parent Vite advisory. These affect local development tooling, not the built static dashboard. The suggested fix is a breaking major upgrade to Vite 8, so the supplied Vite 5 setup was kept.
 - Screenshot review was done through layout measurements in a real browser, not by a human visual pass.
